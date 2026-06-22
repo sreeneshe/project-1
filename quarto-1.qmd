@@ -4,3 +4,39 @@ author: "Srinesh Nandhakumar"
 format: html
 ---
 
+```{r}
+#| echo: false
+#| message: false
+library(tidyverse)
+library(palmerpenguins)
+```
+
+
+```{r}
+#| echo: false
+penguins |>
+  filter(
+    !is.na(bill_length_mm),
+    !is.na(flipper_length_mm),
+    !is.na(body_mass_g)
+  ) |>
+  ggplot(aes(x = bill_length_mm, y = flipper_length_mm, color = species, size = body_mass_g)) +
+  geom_point(alpha = 0.85, stroke = 0.2, shape = 21, fill = "white") +
+  facet_wrap(~ island) +
+  scale_color_brewer(type = "qual", palette = "Dark2") +
+  scale_size_continuous(range = c(2, 8), guide = guide_legend(title = "Body mass (g)")) +
+  labs(
+    title = "Penguin bill length vs flipper length",
+    subtitle = "Palmer penguins by island and species",
+    x = "Bill length (mm)",
+    y = "Flipper length (mm)",
+    color = "Species"
+  ) +
+  theme_minimal(base_size = 14) +
+  theme(
+    plot.title = element_text(face = "bold"),
+    plot.subtitle = element_text(color = "#555555"),
+    legend.position = "bottom",
+    panel.grid.minor = element_blank()
+  )
+```
